@@ -1,0 +1,17 @@
+/* ================================
+           ABOUT PAGE
+================================ */
+
+.image {
+  height: 90%;
+  width: 70%;
+  display: block;
+  margin: 0 auto;
+}
+
+.page-title {
+    color: #ffe0e0;
+    font-weight: bold;
+    font-size: 30px;
+    text-shadow: -2px 2px 3px black;
+}
