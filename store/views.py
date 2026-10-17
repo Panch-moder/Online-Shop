@@ -447,6 +447,7 @@ def show_orders(request):
     orders = Order.objects.filter(user=user)
     for order in orders:
         total += order.get_total()
+ 
     return render(
         request, 
         "store/user_orders.html", 
