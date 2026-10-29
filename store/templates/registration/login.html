@@ -1,4 +1,9 @@
 {% extends 'store/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'store/login.css' %}">
+{% endblock %}
 
 {% block content %}
     <div class="login-container">
