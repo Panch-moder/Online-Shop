@@ -19,6 +19,7 @@ db.sqlite3
 # Uploaded media
 # /media/ в будущем вернуть
 /products/
+/staticfiles/
 
 # IDE settings
 .idea/
