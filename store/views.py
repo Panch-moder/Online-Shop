@@ -1,4 +1,6 @@
 from decimal import Decimal
+
+from django.core import paginator
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import ProductReviewForm
@@ -6,6 +8,7 @@ from .models import Product, Cart, CartItem, Order, OrderItem, ProductReview
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth.forms import UserCreationForm
+from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db import transaction
 from django.http import JsonResponse
@@ -68,7 +71,14 @@ def products(request):
     for product in products:
         product.cart_quantity = cart_quantities.get(product.id, 0)
 
-    return render(request,"store/products.html",{"products": products})
+    paginator = Paginator(products, 16)
+    products = paginator.get_page(request.GET.get("page"))
+
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+    query_string = query_params.urlencode()
+
+    return render(request,"store/products.html",{"query_string": query_string, "products": products})
 
 def product_page(request, id):
     product = get_object_or_404(Product, id=id)

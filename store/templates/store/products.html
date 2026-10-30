@@ -1,11 +1,15 @@
-    {% extends 'store/base.html' %}
+{% extends 'store/base.html' %}
 {% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'store/products.css' %}">
+{% endblock %}
 
 {% block content %}
 
 <h1 class="products-page-title">Products</h1>
 
-
+<div class="products-filter">
 <form method="GET">
     <label>
         Minimum price:
@@ -30,8 +34,10 @@
 
     <button type="submit">Apply filters</button>
 </form>
+</div>
 
-
+<br>
+<hr>
 <div class="products-container">
 
     {% for product in products %}
@@ -169,13 +175,37 @@
 
             </div>
 
-            <p class="products-product-description">
-                {{ product.description }}
-            </p>
+            <details class="products-description">
+                <summary>Description</summary>
+
+                <p class="products-product-description">
+                    {{ product.description }}
+                </p>
+            </details>
 
         </div>
 
     {% endfor %}
+
+</div>
+
+<div class="products-pagination">
+
+    {% if products.has_previous %}
+        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ products.previous_page_number }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ products.number }} of {{ products.paginator.num_pages }}
+    </span>
+
+    {% if products.has_next %}
+        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ products.next_page_number }}">
+            Next
+        </a>
+    {% endif %}
 
 </div>
 
