@@ -47,13 +47,6 @@ def serve_media(request, file_path):
         content_type=content_type
     )
 
-    print(
-        f"MEDIA DEBUG | root={media_root} | "
-        f"path={full_path} | "
-        f"exists={full_path.is_file()}",
-        flush=True,
-    )
-
     response["X-Content-Type-Options"] = "nosniff"
 
     return response
