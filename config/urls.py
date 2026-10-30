@@ -16,13 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from store.views import home, products, product_page, register, update_cart, cart, checkout, show_orders
+from store.views import home, products, product_page, register, update_cart, cart, checkout, show_orders, serve_media
 from django.conf import settings
 from django.conf.urls.static import static
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('media/<path:file_path>', serve_media, name='serve_media'),
     path('', home, name='home'),
     path('products/', products, name='products'),
     path('products/<int:id>', product_page, name='product_page'),
