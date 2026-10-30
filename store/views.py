@@ -22,15 +22,12 @@ def serve_media(request, file_path):
     media_root = Path(settings.MEDIA_ROOT).resolve()
     full_path = (media_root / file_path).resolve()
 
-    # Не разрешаем выходить за пределы media
     if not full_path.is_relative_to(media_root):
         raise Http404
 
-    # Проверяем существование файла
     if not full_path.is_file():
         raise Http404
 
-    # Разрешаем только изображения
     content_type, _ = mimetypes.guess_type(full_path.name)
 
     allowed_types = {
@@ -48,6 +45,13 @@ def serve_media(request, file_path):
     response = FileResponse(
         full_path.open("rb"),
         content_type=content_type
+    )
+
+    print(
+        f"MEDIA DEBUG | root={media_root} | "
+        f"path={full_path} | "
+        f"exists={full_path.is_file()}",
+        flush=True,
     )
 
     response["X-Content-Type-Options"] = "nosniff"
