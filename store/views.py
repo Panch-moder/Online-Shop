@@ -1,4 +1,5 @@
 from decimal import Decimal
+from types import SimpleNamespace
 
 from django.core import paginator
 from django.shortcuts import render, redirect, get_object_or_404
@@ -97,6 +98,7 @@ def products(request):
         messages.warning(request, "Please enter a valid numeric parameter")
         products = Product.objects.all()
 
+    #Without the "stock out"
     products = products.filter(stock__gt=0)
 
     if request.user.is_authenticated:
@@ -105,6 +107,9 @@ def products(request):
             .filter(cart__user=request.user)
             .values_list("product_id", "quantity")
         )
+    else:
+        cart_quantities = {int(product_id): quantity for product_id, quantity in request.session.get("cart", {}).items()}
+        print("cart_quantities", cart_quantities)
 
     for product in products:
         product.cart_quantity = cart_quantities.get(product.id, 0)
@@ -173,7 +178,6 @@ def register(request):
         form = UserCreationForm()
     return render(request, 'registration/registration.html', {"form": form})
 
-@login_required
 @require_POST
 def update_cart(request, product_id):
     product = get_object_or_404(Product, id=product_id)
@@ -183,14 +187,20 @@ def update_cart(request, product_id):
     if action not in {"add", "increase", "decrease", "set"}:
         return JsonResponse({"error": "Invalid action"}, status=400)
 
-    cart, _ = Cart.objects.get_or_create(user=request.user)
+    if request.user.is_authenticated:
+        cart, _ = Cart.objects.get_or_create(user=request.user)
 
-    cart_item = CartItem.objects.filter(
-        cart=cart,
-        product=product
-    ).first()
+        cart_item = CartItem.objects.filter(
+            cart=cart,
+            product=product
+        ).first()
 
-    quantity = cart_item.quantity if cart_item else 0
+        quantity = cart_item.quantity if cart_item else 0
+
+    else:
+        cart = request.session.get("cart", {})
+
+        quantity = cart.get(str(product.id), 0)
 
     if action == "add":
         if quantity == 0 and product.stock > 0:
@@ -211,28 +221,45 @@ def update_cart(request, product_id):
 
         quantity = max(0, min(quantity, product.stock))
 
-    if quantity == 0:
-        if cart_item:
-            cart_item.delete()
-    elif cart_item:
-        cart_item.quantity = quantity
-        cart_item.save(update_fields=["quantity"])
+    if request.user.is_authenticated:
+        if quantity == 0:
+            if cart_item:
+                cart_item.delete()
+        elif cart_item:
+            cart_item.quantity = quantity
+            cart_item.save(update_fields=["quantity"])
+        else:
+            CartItem.objects.create(
+                cart=cart,
+                product=product,
+                quantity=quantity
+            )
     else:
-        CartItem.objects.create(
-            cart=cart,
-            product=product,
-            quantity=quantity
-        )
+        if quantity == 0:
+            cart.pop(str(product.id), None)
+        else:
+            cart[str(product.id)] = quantity
+
+        request.session["cart"] = cart
 
     return JsonResponse({
         "quantity": quantity,
         "stock": product.stock
     })
 
-@login_required
 def cart(request):
-    cart = request.user.cart
-    cart_items = CartItem.objects.filter(cart=cart)
+    if request.user.is_authenticated:
+        cart = request.user.cart
+        cart_items = CartItem.objects.filter(cart=cart)
+    else:
+        cart = request.session.get("cart", {})
+        products = Product.objects.filter(id__in=cart.keys())
+
+        cart_items = []
+
+        for product in products:
+            cart_items.append(SimpleNamespace(product=product, quantity=cart[str(product.id)]))
+
     quantity_of_items = 0
     total = 0
     for item in cart_items:
