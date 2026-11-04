@@ -12,6 +12,44 @@ from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db import transaction
 from django.http import JsonResponse
+import mimetypes
+from pathlib import Path
+
+from django.conf import settings
+from django.http import FileResponse, Http404
+
+def serve_media(request, file_path):
+    media_root = Path(settings.MEDIA_ROOT).resolve()
+    full_path = (media_root / file_path).resolve()
+
+    if not full_path.is_relative_to(media_root):
+        raise Http404
+
+    if not full_path.is_file():
+        raise Http404
+
+    content_type, _ = mimetypes.guess_type(full_path.name)
+
+    allowed_types = {
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "image/avif",
+        "image/bmp",
+    }
+
+    if content_type not in allowed_types:
+        raise Http404
+
+    response = FileResponse(
+        full_path.open("rb"),
+        content_type=content_type
+    )
+
+    response["X-Content-Type-Options"] = "nosniff"
+
+    return response
 
 
 def home(request):
