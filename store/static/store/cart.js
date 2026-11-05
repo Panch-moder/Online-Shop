@@ -4,6 +4,9 @@ document.querySelectorAll(".cart-control").forEach(control => {
     const input = control.querySelector(".quantity-input");
     const minusButton = control.querySelector(".quantity-minus");
     const plusButton = control.querySelector(".quantity-plus");
+    const buyButton = control.closest(".products-card")
+        .querySelector(".products-buy-button");
+    console.log("Buy button found:", buyButton);
 
     const url = control.dataset.url;
     const csrfToken = form.querySelector(
@@ -50,10 +53,12 @@ document.querySelectorAll(".cart-control").forEach(control => {
             control.dataset.quantity = String(currentQuantity);
 
             renderQuantity();
+            return true;
 
         } catch (error) {
             input.value = currentQuantity;
             console.error("Cart update failed:", error);
+            return false;
         }
     }
 
@@ -85,11 +90,21 @@ document.querySelectorAll(".cart-control").forEach(control => {
         updateCart("set", quantity);
     });
 
+    if (buyButton) {
+        buyButton.addEventListener("click", async () => {
+            const success = await updateCart("add");
+
+            if (success) {
+                window.location.href = buyButton.dataset.cartUrl;
+            }
+        });
+    }
+
     renderQuantity();
 
     window.addEventListener("pageshow", function (event) {
-    if (event.persisted) {
-        window.location.reload();
-    }
+        if (event.persisted) {
+            window.location.reload();
+        }
     });
 });

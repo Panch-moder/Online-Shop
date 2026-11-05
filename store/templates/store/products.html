@@ -116,7 +116,7 @@
 
                                 <button
                                     type="submit"
-                                    class="products-buy-button"
+                                    class="products-add-to-cart"
                                 >
                                     Add to cart
                                 </button>
@@ -155,6 +155,7 @@
                         <button
                             type="button"
                             class="products-buy-button"
+                            data-cart-url="{% url 'cart' %}"
                         >
                             Buy
                         </button>
@@ -203,6 +204,7 @@
 <h4>Some text about our store...</h4>
 <br>
 
+<script src="{% static 'store/cart.js' %}"></script>
 <script src="{% static 'store/gallery.js' %}"></script>
 
 {% endblock %}

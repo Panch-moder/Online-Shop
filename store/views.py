@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from django.core import paginator
 from django.shortcuts import render, redirect, get_object_or_404
 
-from .forms import ProductReviewForm
+from .forms import ProductReviewForm, GuestCheckoutForm
 from .models import Product, Cart, CartItem, Order, OrderItem, ProductReview
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
@@ -109,7 +109,6 @@ def products(request):
         )
     else:
         cart_quantities = {int(product_id): quantity for product_id, quantity in request.session.get("cart", {}).items()}
-        print("cart_quantities", cart_quantities)
 
     for product in products:
         product.cart_quantity = cart_quantities.get(product.id, 0)
@@ -262,28 +261,50 @@ def cart(request):
 
     quantity_of_items = 0
     total = 0
+    guest_checkout_form = GuestCheckoutForm()
+
     for item in cart_items:
         quantity_of_items += item.quantity
         item.line_total = item.product.price * item.quantity
         total += item.line_total
     discount = total * Decimal("0.10")
     final_total = total - discount
+
     return render(request, "store/cart.html", {
         "cart_items": cart_items,
         "quantity_of_items": quantity_of_items,
         "total": total, "discount": discount,
-        "final_total": final_total
+        "final_total": final_total,
+        "guest_checkout_form": guest_checkout_form,
     })
 
-@login_required
 @require_POST
 def checkout(request):
-    cart = request.user.cart
-    cart_items = CartItem.objects.filter(cart=cart)
+
+    if request.user.is_authenticated:
+        cart = request.user.cart
+        cart_items = CartItem.objects.filter(cart=cart)
+        order = Order(user=request.user)
+    else:
+        cart = request.session.get("cart", {})
+        products = Product.objects.filter(id__in=cart.keys())
+
+        cart_items = []
+
+        for product in products:
+            cart_items.append(SimpleNamespace(product=product, quantity=cart[str(product.id)]))
+
+        form = GuestCheckoutForm(request.POST)
+        if form.is_valid():
+            order = form.save(commit=False)
+            order.user = None
+        else:
+            return render(request, "store/cart.html", {"cart_items": cart_items, "guest_checkout_form": form})
+
     has_stock_issues = False
     issue_items_list = []
 
-    if not cart_items.exists():
+    if not cart_items:
         return redirect("cart")
 
     with transaction.atomic():
@@ -309,7 +330,8 @@ def checkout(request):
                 )
             return redirect("cart")
 
-        order = Order.objects.create(user=request.user)
+        order.save()
+
         for item in cart_items:
             OrderItem.objects.create(
                 order=order, product=item.product,
@@ -318,7 +340,11 @@ def checkout(request):
             )
             item.product.stock -= item.quantity
             item.product.save()
-        cart_items.delete()
+        if request.user.is_authenticated:
+            cart_items.delete()
+        else:
+            request.session["cart"] = {}
+
         messages.success(request, message=f"Order {order.id} has been placed successfully!")
     return redirect("cart")
 
