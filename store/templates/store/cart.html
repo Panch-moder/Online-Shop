@@ -15,6 +15,13 @@
 
 <form method="post" action="{% url 'checkout' %}">
     {% csrf_token %}
+
+    {% if not user.is_authenticated %}
+    <p>Контактные данные для заказа:</p>
+
+    {{guest_checkout_form.as_p}}
+    {% endif %}
+
     <button type="submit">Оформить заказ</button>
 </form>
 
