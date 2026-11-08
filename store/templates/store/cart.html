@@ -1,8 +1,19 @@
 {% extends 'store/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'store/cart.css' %}">
+{% endblock %}
 
 {% block content %}
-
-<h1>Моя корзина</h1>
+<!--Make margin-top "min" on h1-->
+<h1>
+    <span style="font-size: 42px;">My Cart</span>
+    <span style="font-size: 23px; margin-left: 10px;" >items</span>
+    <span style="font-size: 100px;">{{ quantity_of_items }}</span>
+</h1>
+<!--Paste Cart Painting-->
+<img srs="">
 
 {% if messages %}
     {% for message in messages %}
@@ -12,6 +23,12 @@
 
 <p>Количество товаров: {{ quantity_of_items }}</p>
 <p>Общая стоимость: {{ total }}</p>
+
+<ul class="withNoPoints">
+    <li>Amount items: {{ quantity_of_items }}</li>
+    <li>Total price: {{ total }}</li>
+
+</ul>
 
 <form method="post" action="{% url 'checkout' %}">
     {% csrf_token %}
