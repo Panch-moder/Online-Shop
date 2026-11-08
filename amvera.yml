@@ -1,0 +1,15 @@
+meta:
+  environment: python
+  toolchain:
+    name: pip
+    version: "3.14"
+build:
+  requirementsPath: requirements.txt
+  useCache: false
+run:
+  command: >-
+    python3 manage.py migrate &&
+    python3 manage.py collectstatic --noinput &&
+    gunicorn --bind 0.0.0.0:80 config.wsgi:application
+  persistenceMount: /data
+  containerPort: 80
