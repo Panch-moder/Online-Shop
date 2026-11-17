@@ -265,3 +265,20 @@ def show_orders(request):
     for order in orders:
         total += order.get_total()
     return render(request, "store/user_orders.html", {"orders": orders, "total": total})
+
+def product_gallery (request, product_id, image_id, direction):
+    product = get_object_or_404(Product, id=product_id)
+    images = product.productimage_set.order_by("id")
+    current_image = get_object_or_404(images, id=image_id)
+    
+    if direction == "next":
+       next_image = images.filter(id__gt=current_image.id).first()
+
+        if next_image is None:
+            next_image = images.first()
+
+    elif direction == "previous":
+        next_image = images.filter(id__lt=current_image.id).last()
+
+        if next_image is None:
+            next_image = images.last()
