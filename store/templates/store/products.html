@@ -101,70 +101,61 @@
 
                     {% if product.stock > 0 %}
 
-                        {% if user.is_authenticated %}
+                        <div
+                            class="products-cart-control cart-control"
+                            data-url="{% url 'update_cart' product.id %}"
+                            data-quantity="{{ product.cart_quantity }}"
+                            data-stock="{{ product.stock }}"
+                        >
+
+                            <form
+                                class="products-cart-add-form cart-add-form"
+                                method="post"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="products-add-to-cart"
+                                >
+                                    Add to cart
+                                </button>
+                            </form>
 
                             <div
-                                class="products-cart-control cart-control"
-                                data-url="{% url 'update_cart' product.id %}"
-                                data-quantity="{{ product.cart_quantity }}"
-                                data-stock="{{ product.stock }}"
+                                class="products-quantity-control quantity-control"
+                                hidden
                             >
 
-                                <form
-                                    class="products-cart-add-form cart-add-form"
-                                    method="post"
-                                >
-                                    {% csrf_token %}
+                                <button
+                                    class="products-quantity-minus quantity-minus"
+                                    type="button"
+                                    aria-label="Decrease quantity"
+                                >−</button>
 
-                                    <button
-                                        type="submit"
-                                        class="products-buy-button"
-                                    >
-                                        Add to cart
-                                    </button>
-                                </form>
-
-                                <div
-                                    class="products-quantity-control quantity-control"
-                                    hidden
+                                <input
+                                    class="products-quantity-input quantity-input"
+                                    type="number"
+                                    min="0"
+                                    max="{{ product.stock }}"
+                                    value="{{ product.cart_quantity }}"
+                                    aria-label="Quantity"
                                 >
 
-                                    <button
-                                        class="products-quantity-minus quantity-minus"
-                                        type="button"
-                                        aria-label="Decrease quantity"
-                                    >−</button>
-
-                                    <input
-                                        class="products-quantity-input quantity-input"
-                                        type="number"
-                                        min="0"
-                                        max="{{ product.stock }}"
-                                        value="{{ product.cart_quantity }}"
-                                        aria-label="Quantity"
-                                    >
-
-                                    <button
-                                        class="products-quantity-plus quantity-plus"
-                                        type="button"
-                                        aria-label="Increase quantity"
-                                    >+</button>
-
-                                </div>
+                                <button
+                                    class="products-quantity-plus quantity-plus"
+                                    type="button"
+                                    aria-label="Increase quantity"
+                                >+</button>
 
                             </div>
 
-                        {% else %}
-
-                            <a href="{% url 'login' %}">
-                                Login to add to cart
-                            </a>
-
-                        {% endif %}
+                        </div>
 
                         <button
                             type="button"
                             class="products-buy-button"
+                            data-cart-url="{% url 'cart' %}"
                         >
                             Buy
                         </button>
@@ -213,6 +204,7 @@
 <h4>Some text about our store...</h4>
 <br>
 
+<script src="{% static 'store/cart.js' %}"></script>
 <script src="{% static 'store/gallery.js' %}"></script>
 
 {% endblock %}

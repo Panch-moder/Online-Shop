@@ -45,8 +45,13 @@ class CartItem(models.Model):
 class Order(models.Model):
     user = models.ForeignKey(
         User,
-        on_delete=models.PROTECT,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
     )
+    customer_name = models.CharField(max_length=100, blank=True, default='')
+    customer_email = models.EmailField(blank=True, default='')
+    customer_phone = models.CharField(max_length=20, blank=True, default='')
     time_created = models.DateTimeField(auto_now_add=True)
     status = models.CharField(
         choices=[
