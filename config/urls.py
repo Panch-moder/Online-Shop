@@ -26,6 +26,10 @@ urlpatterns = [
     path('', home, name='home'),
     path('products/', products, name='products'),
     path('products/<int:id>', product_page, name='product_page'),
+    path('products/<int:product_id>/gallery/<int:image_id>/<str:direction>',
+        product_gallery,
+        name='product_gallery'
+        ),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/register', register, name='register'),
     path('cart/update/<int:product_id>', update_cart, name='update_cart'),
@@ -34,4 +38,4 @@ urlpatterns = [
     path('accounts/my-orders', show_orders, name='show_orders'),
 ]
 
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns += static(settings.media_url, document_root=settings.media_root)

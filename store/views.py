@@ -11,7 +11,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db import transaction
-from django.http import JsonResponse
+from django.http import JsonResponse, Http404
 
 
 def home(request):
@@ -83,6 +83,9 @@ def products(request):
 def product_page(request, id):
     product = get_object_or_404(Product, id=id)
     product.cart_quantity = 0
+   
+    images = product.productimage_set.order_by("id")
+    current_image = images.first()
 
     product_review = None
 
@@ -118,11 +121,13 @@ def product_page(request, id):
             .values_list("quantity", flat=True)
             .first() or 0
         )
-
+         
     return render(request, "store/product_page.html", {
         "product": product,
         "form": form,
+        "current_image": current_image,
     })
+
 def register(request):
 
     if request.method == 'POST':
@@ -272,7 +277,7 @@ def product_gallery (request, product_id, image_id, direction):
     current_image = get_object_or_404(images, id=image_id)
     
     if direction == "next":
-       next_image = images.filter(id__gt=current_image.id).first()
+        next_image = images.filter(id__gt=current_image.id).first()
 
         if next_image is None:
             next_image = images.first()
@@ -282,3 +287,11 @@ def product_gallery (request, product_id, image_id, direction):
 
         if next_image is None:
             next_image = images.last()
+
+    else:
+        raise Http404("Invalid gallery direction")
+
+    return render(request, "store/_product_gallery.html", {
+        "product": product,
+        "current_image": next_image,
+    })
