@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from store.views import home, products, product_page, register, update_cart, cart, checkout, show_orders, serve_media
+from store.views import home, products, product_page, register, update_cart, cart, checkout, show_orders, serve_media, product_gallery
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -39,4 +39,3 @@ urlpatterns = [
     path('accounts/my-orders', show_orders, name='show_orders'),
 ]
 
-urlpatterns += static(settings.media_url, document_root=settings.media_root)

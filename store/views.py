@@ -382,7 +382,7 @@ def product_gallery (request, product_id, image_id, direction):
     else:
         raise Http404("Invalid gallery direction")
 
-    return render(request, "store/_product_gallery.html", {
+    return render(request, "store/partials/product_page_gallery.html", {
         "product": product,
         "current_image": next_image,
     })

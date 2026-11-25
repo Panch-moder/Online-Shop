@@ -343,3 +343,22 @@
 .products-pagination a:hover {
     box-shadow: 0 0 8px bisque;
 }
+
+/* Remove arrows in count selector */ 
+
+/* Chrome, Safari, Edge, Opera */
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+.quantity-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.quantity-input{
+  text-align: center;
+}
