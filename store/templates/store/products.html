@@ -49,31 +49,7 @@
 
             <div class="products-gallery product-gallery">
 
-                <button
-                    class="products-gallery-prev gallery-prev"
-                    type="button"
-                    aria-label="Previous image"
-                >&lt;</button>
-
-                <div class="products-gallery-images gallery-images">
-
-                    {% for product_image in product.productimage_set.all %}
-
-                        <img
-                            class="products-gallery-image gallery-image {% if forloop.first %}active{% endif %}"
-                            src="{{ product_image.image.url }}"
-                            alt="{{ product.name }}"
-                        >
-
-                    {% endfor %}
-
-                </div>
-
-                <button
-                    class="products-gallery-next gallery-next"
-                    type="button"
-                    aria-label="Next image"
-                >&gt;</button>
+              {% include "store/partials/product_page_gallery.html" with product=product current_image=product.productimage_set.first %}
 
             </div>
 
