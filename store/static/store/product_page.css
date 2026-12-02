@@ -13,11 +13,11 @@
 
 /* Product gallery on the product page */
 
-.product-page-gallery {
+.product-page .gallery {
     position: relative;
 }
 
-.product-page-gallery-prev {
+.product-page .gallery-prev {
     font-size: 25px;
     font-weight: bold;
     background: rgb(255 46 131);
@@ -35,7 +35,7 @@
     box-shadow: 0 1px 5px black;
 }
 
-.product-page-gallery-next {
+.product-page .gallery-next {
     font-size: 25px;
     font-weight: bold;
     background: rgb(255 46 131);
@@ -53,14 +53,14 @@
     box-shadow: 0 1px 5px black;
 }
 
-.product-page-gallery-images {
+.product-page .gallery-images {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 8px;
 }
 
-.product-page-gallery-image {
+.product-page .gallery-image {
     display: none;
     width: 500px;
     height: 580px;
@@ -70,7 +70,7 @@
     position: relative;
 }
 
-.product-page-gallery-image.active {
+.product-page .gallery-image.active {
     display: block;
 }
 

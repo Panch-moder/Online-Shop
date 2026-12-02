@@ -1,34 +1,33 @@
-<div class="product-page-gallery">
-
+<div class="gallery">
+ 
+    {% if current_image %}
+    
     <button
-        class="product-page-gallery-prev"
+        class="gallery-prev"
         type="button"
         aria-label="Previous image"
         hx-get="{% url 'product_gallery' product.id current_image.id 'previous' %}"
-        hx-target=".product-page-gallery"
+        hx-target="closest .gallery"
         hx-swap="outerHTML"
     >&lt;</button>
 
-    <div class="product-page-gallery-images">
+    <div class="gallery-images">
     
-    {% if current_image %}
-    
-    <img class="product-page-gallery-image active" src="{{current_image.image.url}}" alt="{{product.name}}">
+    <img class="gallery-image active" src="{{current_image.image.url}}" alt="{{product.name}}">
 
+    </div>
+    <button
+        class="gallery-next"
+        type="button"
+        aria-label="Next image"
+        hx-get="{% url 'product_gallery' product.id current_image.id 'next' %}"
+        hx-target="closest .gallery"
+        hx-swap="outerHTML"
+    >&gt;</button>
+    
     {% else %}
 
     <h3>We're missing an image</h3>
     
     {% endif %}
-
-    </div>
-    <button
-        class="product-page-gallery-next"
-        type="button"
-        aria-label="Next image"
-        hx-get="{% url 'product_gallery' product.id current_image.id 'next' %}"
-        hx-target=".product-page-gallery"
-        hx-swap="outerHTML"
-    >&gt;</button>
-
 </div>

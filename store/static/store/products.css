@@ -50,11 +50,11 @@
 
 /* Product gallery on products page */
 
-.products-gallery {
+.products-gallery .gallery{
     position: relative;
 }
 
-.products-gallery-prev {
+.products-gallery .gallery-prev {
     font-weight: bold;
     background: rgb(255 46 131);
     color: white;
@@ -70,14 +70,14 @@
     z-index: 3;
 }
 
-.products-gallery-images {
+.products-gallery .gallery-images {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
 }
 
-.products-gallery-image {
+.products-gallery .gallery-image {
     display: none;
     width: 100%;
     max-width: 250px;
@@ -89,11 +89,11 @@
     z-index: 2;
 }
 
-.products-gallery-image.active {
+.products-gallery .gallery-image.active {
     display: block;
 }
 
-.products-gallery-next {
+.products-gallery .gallery-next {
     font-weight: bold;
     background: rgb(255 46 131);
     color: white;
