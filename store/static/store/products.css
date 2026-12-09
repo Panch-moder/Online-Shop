@@ -171,16 +171,21 @@
     border-radius: 4px;
 }
 
-.products-cart-control {
+.products-buy-addToCart-container .cart-control {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     position: relative;
     z-index: 3;
 }
 
-.products-cart-add-form {
+.cart-control .cart-add-form {
     margin: 0;
 }
 
-.products-add-to-cart {
+.cart-control .add-to-cart {
     width: fit-content;
     min-height: 36px;
     font-weight: bold;
@@ -197,16 +202,16 @@
     padding: 8px;
 }
 
-.products-add-to-cart:hover {
+.cart-control .add-to-cart:hover {
     transform: translateY(-3px);
     box-shadow: -1px 0 8px bisque;
 }
 
-.products-add-to-cart:active {
+.cart-control .add-to-cart:active {
     outline: 2px solid bisque;
 }
 
-.products-buy-button {
+.cart-control .buy-button {
     width: fit-content;
     min-height: 36px;
     font-weight: bold;
@@ -223,18 +228,18 @@
     padding: 8px;
 }
 
-.products-buy-button:hover {
+.cart-control .buy-button:hover {
     transform: translateY(-3px);
     box-shadow: -1px 0 8px bisque;
 }
 
-.products-buy-button:active {
+.cart-control .buy-button:active {
     outline: 2px solid bisque;
 }
 
 /* Quantity selector on products page */
 
-.products-quantity-control {
+.cart-control .cart-quantity-control {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -244,11 +249,11 @@
     border-radius: 12px;
 }
 
-.products-quantity-control[hidden] {
+.cart-control .cart-quantity-control[hidden] {
     display: none !important;
 }
 
-.products-quantity-control button {
+.cart-control .cart-quantity-control button {
     width: 36px;
     height: 36px;
     padding: 0;
@@ -262,17 +267,17 @@
     transition: filter 150ms, transform 150ms;
 }
 
-.products-quantity-control button:hover:not(:disabled) {
+.cart-control .cart-quantity-control button:hover:not(:disabled) {
     filter: brightness(1.12);
     transform: scale(1.05);
 }
 
-.products-quantity-control button:disabled {
+.cart-control .cart-quantity-control button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
 
-.products-quantity-input {
+.cart-control .cart-quantity-input {
     width: 52px;
     height: 36px;
     padding: 0 3px;
@@ -285,11 +290,32 @@
     text-align: center;
 }
 
-.products-quantity-control button:focus-visible,
-.products-quantity-input:focus-visible {
+.cart-control .cart-quantity-control button:focus-visible,
+.cart-control .cart-quantity-input:focus-visible {
     outline: 3px solid white;
     outline-offset: 2px;
 }
+
+/* Remove arrows in count selector */ 
+
+/* Chrome, Safari, Edge, Opera */
+.cart-control .cart-quantity-input::-webkit-outer-spin-button,
+.cart-control .cart-quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+.cart-control .cart-quantity-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.cart-control .cart-quantity-input {
+  text-align: center;
+}
+
+/* description */
 
 .products-description {
     position: relative;
@@ -342,23 +368,4 @@
 
 .products-pagination a:hover {
     box-shadow: 0 0 8px bisque;
-}
-
-/* Remove arrows in count selector */ 
-
-/* Chrome, Safari, Edge, Opera */
-.quantity-input::-webkit-outer-spin-button,
-.quantity-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* Firefox */
-.quantity-input {
-    -moz-appearance: textfield;
-    appearance: textfield;
-}
-
-.quantity-input{
-  text-align: center;
 }

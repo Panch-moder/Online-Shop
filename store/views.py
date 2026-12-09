@@ -12,7 +12,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.db import transaction
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
+from django.urls import reverse 
 import mimetypes
 from pathlib import Path
 
@@ -163,7 +164,11 @@ def product_page(request, id):
             .values_list("quantity", flat=True)
             .first() or 0
         )
-         
+    
+    else:
+        cart = request.session.get("cart", {})
+        product.cart_quantity = cart.get(str(product.id), 0)        
+    
     return render(request, "store/product_page.html", {
         "product": product,
         "form": form,
@@ -188,7 +193,7 @@ def update_cart(request, product_id):
 
     action = request.POST.get("action")
 
-    if action not in {"add", "increase", "decrease", "set"}:
+    if action not in {"add", "increase", "decrease", "set", "buy"}:
         return JsonResponse({"error": "Invalid action"}, status=400)
 
     if request.user.is_authenticated:
@@ -206,7 +211,7 @@ def update_cart(request, product_id):
 
         quantity = cart.get(str(product.id), 0)
 
-    if action == "add":
+    if action in {"add", "buy"}:
         if quantity == 0 and product.stock > 0:
             quantity = 1
 
@@ -245,11 +250,16 @@ def update_cart(request, product_id):
             cart[str(product.id)] = quantity
 
         request.session["cart"] = cart
-
-    return JsonResponse({
-        "quantity": quantity,
-        "stock": product.stock
-    })
+    
+    product.cart_quantity = quantity
+    
+    if action == "buy":
+        response = HttpResponse()
+        response["HX-Redirect"] = reverse("cart")
+        print("BUY REDIRECT:", response["HX-Redirect"]) 
+        return response
+ 
+    return render(request, 'store/partials/product_cart_control.html', {"product": product})
 
 def cart(request):
     if request.user.is_authenticated:
