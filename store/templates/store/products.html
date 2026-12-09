@@ -10,30 +10,32 @@
 <h1 class="products-page-title">Products</h1>
 
 <div class="products-filter">
+
 <form method="GET">
-    <label>
-        Minimum price:
-        <input type="number" name="min_price" min="0">
-    </label>
+  <label>
+      Minimum price:
+      <input type="number" name="min_price" min="0">
+  </label>
 
-    <label>
-        Maximum price:
-        <input type="number" name="max_price" min="0">
-    </label>
+  <label>
+      Maximum price:
+      <input type="number" name="max_price" min="0">
+  </label>
 
-    <label>
-        Sort by:
-        <select name="sort">
-            <option value="">Default</option>
-            <option value="price">Price: low to high</option>
-            <option value="-price">Price: high to low</option>
-            <option value="name">Name: A to Z</option>
-            <option value="-name">Name: Z to A</option>
-        </select>
-    </label>
+  <label>
+      Sort by:
+      <select name="sort">
+          <option value="">Default</option>
+          <option value="price">Price: low to high</option>
+          <option value="-price">Price: high to low</option>
+          <option value="name">Name: A to Z</option>
+          <option value="-name">Name: Z to A</option>
+      </select>
+  </label>
 
-    <button type="submit">Apply filters</button>
+  <button type="submit">Apply filters</button>
 </form>
+
 </div>
 
 <br>
@@ -51,135 +53,80 @@
 
               {% include "store/partials/product_page_gallery.html" with product=product current_image=product.productimage_set.first %}
 
-            </div>
+        <div class="products-gallery">
 
-            <div class="products-price-buy">
-
-                <div class="products-price-container">
-
-                    <p class="products-product-title">
-                        {{ product.name }}
-                    </p>
-
-                    {% if product.stock == 0 %}
-                        <p class="products-product-price">
-                            Out of stock
-                        </p>
-                    {% else %}
-                        <p class="products-product-price">
-                            {{ product.price }}
-                        </p>
-                    {% endif %}
-
-                </div>
-
-                <div class="products-buy-addToCart-container">
-
-                    {% if product.stock > 0 %}
-
-                        <div
-                            class="products-cart-control cart-control"
-                            data-url="{% url 'update_cart' product.id %}"
-                            data-quantity="{{ product.cart_quantity }}"
-                            data-stock="{{ product.stock }}"
-                        >
-
-                            <form
-                                class="products-cart-add-form cart-add-form"
-                                method="post"
-                            >
-                                {% csrf_token %}
-
-                                <button
-                                    type="submit"
-                                    class="products-add-to-cart"
-                                >
-                                    Add to cart
-                                </button>
-                            </form>
-
-                            <div
-                                class="products-quantity-control quantity-control"
-                                hidden
-                            >
-
-                                <button
-                                    class="products-quantity-minus quantity-minus"
-                                    type="button"
-                                    aria-label="Decrease quantity"
-                                >−</button>
-
-                                <input
-                                    class="products-quantity-input quantity-input"
-                                    type="number"
-                                    min="0"
-                                    max="{{ product.stock }}"
-                                    value="{{ product.cart_quantity }}"
-                                    aria-label="Quantity"
-                                >
-
-                                <button
-                                    class="products-quantity-plus quantity-plus"
-                                    type="button"
-                                    aria-label="Increase quantity"
-                                >+</button>
-
-                            </div>
-
-                        </div>
-
-                        <button
-                            type="button"
-                            class="products-buy-button"
-                            data-cart-url="{% url 'cart' %}"
-                        >
-                            Buy
-                        </button>
-
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-            <details class="products-description">
-                <summary>Description</summary>
-
-                <p class="products-product-description">
-                    {{ product.description }}
-                </p>
-            </details>
+          {% include "store/partials/product_page_gallery.html" with product=product current_image=product.productimage_set.first %}
 
         </div>
 
-    {% endfor %}
+      <div class="products-price-buy">
+
+        <div class="products-price-container">
+
+          <p class="products-product-title">
+              {{ product.name }}
+          </p>
+
+          {% if product.stock == 0 %}
+              <p class="products-product-price">
+                  Out of stock
+              </p>
+          {% else %}
+              <p class="products-product-price">
+                  {{ product.price }}
+              </p>
+          {% endif %}
+
+        </div>
+
+        <div class="products-buy-addToCart-container">
+
+          {% if product.stock > 0 %}
+
+            {% include 'store/partials/product_cart_control.html' with product=product %}
+
+          {% endif %}
+
+        </div>
+
+      </div>
+
+        <details class="products-description">
+            <summary>Description</summary>
+
+            <p class="products-product-description">
+                {{ product.description }}
+            </p>
+        </details>
+
+    </div>
+
+  {% endfor %}
 
 </div>
 
 <div class="products-pagination">
 
-    {% if products.has_previous %}
-        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ products.previous_page_number }}">
-            Previous
-        </a>
-    {% endif %}
+  {% if products.has_previous %}
+      <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ products.previous_page_number }}">
+          Previous
+      </a>
+  {% endif %}
 
-    <span>
-        Page {{ products.number }} of {{ products.paginator.num_pages }}
-    </span>
+  <span>
+      Page {{ products.number }} of {{ products.paginator.num_pages }}
+  </span>
 
-    {% if products.has_next %}
-        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ products.next_page_number }}">
-            Next
-        </a>
-    {% endif %}
+  {% if products.has_next %}
+      <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ products.next_page_number }}">
+          Next
+      </a>
+  {% endif %}
 
 </div>
 
 <br>
 <h4>Some text about our store...</h4>
 <br>
-
-<script src="{% static 'store/cart.js' %}"></script>
 
 {% endblock %}

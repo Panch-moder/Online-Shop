@@ -11,130 +11,58 @@
 
 <div class="product-page">
 
-    <div class="product-page-image-container">
+  <div class="product-page-image-container">
 
-      {% include "store/partials/product_page_gallery.html" %}
+    {% include "store/partials/product_page_gallery.html" %}
 
-    </div>
+  </div>
 
-    <div class="product-page-info">
+  <div class="product-page-info">
 
-        <p class="product-page-title">
-            {{ product.name }}
+    <p class="product-page-title">
+        {{ product.name }}
+    </p>
+
+    <div class="product-page-price-buy">
+
+      {% if product.stock == 0 %}
+
+        <p class="product-page-price">
+            Out of stock
         </p>
 
-        <div class="product-page-price-buy">
+      {% else %}
 
-            {% if product.stock == 0 %}
+        <p class="product-page-price">
+            {{ product.price }}
+        </p>
 
-                <p class="product-page-price">
-                    Out of stock
-                </p>
-
-            {% else %}
-
-                <p class="product-page-price">
-                    {{ product.price }}
-                </p>
-
-                <div class="product-page-buy-addToCart-container">
-
-                    {% if user.is_authenticated %}
-
-                        <div
-                            class="product-page-cart-control cart-control"
-                            data-url="{% url 'update_cart' product.id %}"
-                            data-quantity="{{ product.cart_quantity }}"
-                            data-stock="{{ product.stock }}"
-                        >
-
-                            <form
-                                class="product-page-cart-add-form cart-add-form"
-                                method="post"
-                            >
-                                {% csrf_token %}
-
-                                <button
-                                    type="submit"
-                                    class="product-page-buy-button"
-                                >
-                                    Add to cart
-                                </button>
-                            </form>
-
-                            <div
-                                class="product-page-quantity-control quantity-control"
-                                hidden
-                            >
-
-                                <button
-                                    class="product-page-quantity-minus quantity-minus"
-                                    type="button"
-                                    aria-label="Decrease quantity"
-                                >−</button>
-
-                                <input
-                                    class="product-page-quantity-input quantity-input"
-                                    type="number"
-                                    min="0"
-                                    max="{{ product.stock }}"
-                                    value="{{ product.cart_quantity }}"
-                                    aria-label="Quantity"
-                                >
-
-                                <button
-                                    class="product-page-quantity-plus quantity-plus"
-                                    type="button"
-                                    aria-label="Increase quantity"
-                                >+</button>
-
-                            </div>
-
-                        </div>
-
-                    {% else %}
-
-                        <a href="{% url 'login' %}">
-                            Login to add to cart
-                        </a>
-
-                    {% endif %}
-
-                    <button
-                        type="button"
-                        class="product-page-buy-button"
-                    >
-                        Buy
-                    </button>
-
-                </div>
-
-            {% endif %}
+        <div class="product-page-buy-addToCart-container">
+          
+          {% include 'store/partials/product_cart_control.html' with product=product %}
 
         </div>
 
-        <p class="product-page-description">
-            {{ product.description }}
-        </p>
+      {% endif %}
+
+    </div>
+
+      <p class="product-page-description">
+          {{ product.description }}
+      </p>
 
     </div>
 
 </div>
 
 <div class="product-reviews">
-    <h2>Leave a review</h2>
+  <h2>Leave a review</h2>
 
-    {% if user.is_authenticated %}
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Submit review</button>
-        </form>
-    {% else %}
-        <p>
-            <a href="{% url 'login' %}">Login</a> to leave a review.
-        </p>
-    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Submit review</button>
+    </form>
 </div>
 
 {% endblock %}

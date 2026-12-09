@@ -1,0 +1,86 @@
+<div
+  class="cart-control"
+  data-url="{% url 'update_cart' product.id %}"
+  data-quantity="{{ product.cart_quantity }}"
+  data-stock="{{ product.stock }}"
+  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' 
+>
+
+  {% if product.cart_quantity == 0 %}
+
+    <form
+      class="cart-add-form"
+      method="post"
+      hx-post="{% url 'update_cart' product.id %}"
+      hx-target="closest .cart-control"
+      hx-swap="outerHTML"
+    >
+      {% csrf_token %}
+
+      <input type="hidden" name="action" value="add">
+
+      <button
+          type="submit"
+          class="add-to-cart"
+      >
+          Add to cart
+      </button>
+
+    </form>
+    
+  {% else %}
+  
+    <div
+        class="cart-quantity-control"
+    >
+
+      <button
+          class="cart-quantity-minus"
+          type="button"
+          aria-label="Decrease quantity"
+          hx-post="{% url 'update_cart' product.id %}"
+          hx-vals='{"action": "decrease"}'
+          hx-target="closest .cart-control"
+          hx-swap="outerHTML"
+      >−</button>
+
+      <input
+          class="cart-quantity-input"
+          type="number"
+          min="0"
+          max="{{ product.stock }}"
+          value="{{ product.cart_quantity }}"
+          aria-label="Quantity"
+          hx-post="{% url 'update_cart' product.id %}"
+          hx-trigger="change"
+          hx-vals='{"action": "set"}'
+          hx-target="closest .cart-control"
+          hx-swap="outerHTML"
+          name="quantity"
+      >
+
+      <button
+          class="cart-quantity-plus"
+          type="button"
+          aria-label="Increase quantity"
+          hx-post="{% url 'update_cart' product.id %}"
+          hx-vals='{"action": "increase"}'
+          hx-target="closest .cart-control"
+          hx-swap="outerHTML"
+      >+</button>
+
+    </div>
+
+  {% endif %}
+
+    <button
+        type="button"
+        class="buy-button"
+        hx-post="{% url 'update_cart' product.id %}"
+        hx-vals='{"action": "buy"}'
+        hx-swap="none"
+    >
+        Buy
+    </button>
+
+</div>
