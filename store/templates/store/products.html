@@ -42,12 +42,16 @@
 <hr>
 <div class="products-container">
 
-  {% for product in products %}
+    {% for product in products %}
 
-    <div class="products-card">
+        <div class="products-card">
 
-      <a class="products-card-link" href="{% url 'product_page' product.id %}"
-          target="_blank" rel="noopener noreferrer"></a>
+            <a class="products-card-link" href="{% url 'product_page' product.id %}"
+               target="_blank" rel="noopener noreferrer"></a>
+
+            <div class="products-gallery product-gallery">
+
+              {% include "store/partials/product_page_gallery.html" with product=product current_image=product.productimage_set.first %}
 
         <div class="products-gallery">
 
