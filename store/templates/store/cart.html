@@ -1,64 +1,122 @@
 {% extends 'store/base.html' %}
-{% load static %}
 
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'store/cart.css' %}">
-{% endblock %}
+{% comment %}
+<!-- {% load static %} -->
+<!---->
+<!-- {% block extra_css %} -->
+<!--     <link rel="stylesheet" href="{% static 'store/cart.css' %}"> -->
+<!-- {% endblock %} -->
+<!---->
+<!-- {% block content %} -->
+<!-- Make margin-top "min" on h1--> 
+<!-- <h1> -->
+<!--     <span style="font-size: 42px;">My Cart</span> -->
+<!--     <span style="font-size: 23px; margin-left: 10px;" >items</span> -->
+<!--     <span style="font-size: 100px;">{{ quantity_of_items }}</span> -->
+<!-- </h1> -->
+<!-- Paste Cart Painting--> 
+<!-- <img srs=""> -->
+<!---->
+<!-- {% if messages %} -->
+<!--     {% for message in messages %} -->
+<!--         <p class="{{ message.tags }}">{{ message }}</p> -->
+<!--     {% endfor %} -->
+<!-- {% endif %} -->
+<!---->
+<!-- <p>Количество товаров: {{ quantity_of_items }}</p> -->
+<!-- <p>Общая стоимость: {{ total }}</p> -->
+<!---->
+<!-- <ul class="withNoPoints"> -->
+<!--     <li>Amount items: {{ quantity_of_items }}</li> -->
+<!--     <li>Total price: {{ total }}</li> -->
+<!---->
+<!-- </ul> -->
+<!---->
+<!-- <form method="post" action="{% url 'checkout' %}"> -->
+<!--     {% csrf_token %} -->
+<!---->
+<!--     {% if not user.is_authenticated %} -->
+<!--     <p>Контактные данные для заказа:</p> -->
+<!---->
+<!--     {{guest_checkout_form.as_p}} -->
+<!--     {% endif %} -->
+<!---->
+<!--     <button type="submit">Оформить заказ</button> -->
+<!-- </form> -->
+<!---->
+<!-- <hr> -->
+<!---->
+<!-- {% for item in cart_items %} -->
+<!---->
+<!--     <div> -->
+<!--         <h3>{{ item.product.name }}</h3> -->
+<!--         <p>Цена: {{ item.product.price }}</p> -->
+<!--         <p>Количество: {{ item.quantity }}</p> -->
+<!--         <p>Остаток на складе: {{ item.product.stock }}</p> -->
+<!--     </div> -->
+<!---->
+<!--     <hr> -->
+<!---->
+<!-- {% empty %} -->
+<!---->
+<!--     <p>Корзина пуста.</p> -->
+<!---->
+<!-- {% endfor %} -->
+<!---->
+<!-- {% endblock %} -->
+<!-- */ -->
+{% endcomment %}
 
 {% block content %}
-<!--Make margin-top "min" on h1-->
-<h1>
-    <span style="font-size: 42px;">My Cart</span>
-    <span style="font-size: 23px; margin-left: 10px;" >items</span>
-    <span style="font-size: 100px;">{{ quantity_of_items }}</span>
-</h1>
-<!--Paste Cart Painting-->
-<img srs="">
 
-{% if messages %}
-    {% for message in messages %}
-        <p class="{{ message.tags }}">{{ message }}</p>
-    {% endfor %}
-{% endif %}
-
-<p>Количество товаров: {{ quantity_of_items }}</p>
-<p>Общая стоимость: {{ total }}</p>
-
-<ul class="withNoPoints">
-    <li>Amount items: {{ quantity_of_items }}</li>
-    <li>Total price: {{ total }}</li>
-
-</ul>
-
-<form method="post" action="{% url 'checkout' %}">
-    {% csrf_token %}
-
-    {% if not user.is_authenticated %}
-    <p>Контактные данные для заказа:</p>
-
-    {{guest_checkout_form.as_p}}
-    {% endif %}
-
-    <button type="submit">Оформить заказ</button>
-</form>
-
-<hr>
-
-{% for item in cart_items %}
-
-    <div>
-        <h3>{{ item.product.name }}</h3>
-        <p>Цена: {{ item.product.price }}</p>
-        <p>Количество: {{ item.quantity }}</p>
-        <p>Остаток на складе: {{ item.product.stock }}</p>
-    </div>
-
-    <hr>
-
-{% empty %}
-
-    <p>Корзина пуста.</p>
-
-{% endfor %}
-
+ <section>
+   <div class="row">
+    <table class="table table-hover table-bordered text-center">
+      <tr class="text-center">
+        <th>no.</th>
+        <th>Item</th>
+        <th>Price</th>
+      </tr>
+      {% for item in cart_items %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            {{ item.product.name }}
+            <span class="pull-right">
+              <!-- <a href="" data-balloon="remove this item from cart" class="text-danger" onclick="return confirm_delete();"> -->
+                <i class="fas fa-trash"></i>
+              </a>
+            </span>
+          </td>
+          <td>{{ item.product.price }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan= 3> You have not added any items yet.</td>
+        </tr>
+      {% endfor %}
+      <tr>
+        {% if total != None %}
+        <td colspan=2>
+          <strong class="pull-right">Order Total:</strong>
+        </td>
+        
+        <td colspan= 1>
+          $<strong>{{ total }}</strong>
+        </td>
+        {% endif %}
+      </tr>
+    </table>
+     
+   </div>
+ </section>
 {% endblock %}
+
+{% block scripts %}
+  {{ block.super }}
+  <script>
+  function confirm_delete(){
+    return confirm("Do you want to remove this item from cart?");
+  }
+  </script>
+{% endblock scripts %}
