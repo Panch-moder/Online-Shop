@@ -1,0 +1,30 @@
+/* ================================
+           CART PAGE
+================================ */
+
+.table-and-right-column-box {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.table-box {
+  background-color: rgb(255 255 255 / 0.65);
+  box-sizing: border-box;
+  border: 2px double rgb(255 46 131);
+  padding: 8px;
+  height: 700px;
+  width: 900px;
+  overflow-y: auto;
+}
+.table td {
+  /* make a space-between td */
+  /* make title under the table */
+  justify-content: space-between;
+  font-size: 30px;
+
+}
+.right-column-box {
+  background-color: rgb(255 255 255 / 0.65);
+
+}
+
