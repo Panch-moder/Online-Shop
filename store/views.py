@@ -256,7 +256,6 @@ def update_cart(request, product_id):
     if action == "buy":
         response = HttpResponse()
         response["HX-Redirect"] = reverse("cart")
-        print("BUY REDIRECT:", response["HX-Redirect"]) 
         return response
  
     return render(request, 'store/partials/product_cart_control.html', {"product": product})
@@ -272,7 +271,10 @@ def cart(request):
         cart_items = []
 
         for product in products:
-            cart_items.append(SimpleNamespace(product=product, quantity=cart[str(product.id)]))
+            cart_items.append(SimpleNamespace(
+                product=product, quantity=cart[str(product.id)], 
+                image=product.productimage_set.first(),
+            ))
 
     quantity_of_items = 0
     total = 0
@@ -284,6 +286,9 @@ def cart(request):
         total += item.line_total
     discount = total * Decimal("0.10")
     final_total = total - discount
+    print("PRODUCTS", isinstance(products.first(), type))
+    print("IMAGES", [item.image for item in cart_items])
+
 
     return render(request, "store/cart.html", {
         "cart_items": cart_items,

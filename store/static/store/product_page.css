@@ -170,7 +170,6 @@
     background: rgb(255 255 255 / 0.65);
     font-weight: bold;
     border: none;
-    box-shadow: 0 1px 5px black;
     border-radius: 4px;
     transition: transform 200ms, box-shadow 200ms;
     cursor: pointer;
