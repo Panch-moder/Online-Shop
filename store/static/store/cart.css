@@ -6,25 +6,77 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  gap: 20px;
 }
 .table-box {
   background-color: rgb(255 255 255 / 0.65);
   box-sizing: border-box;
-  border: 2px double rgb(255 46 131);
-  padding: 8px;
-  height: 700px;
-  width: 900px;
+  /* border: 2px double rgb(255 46 131); */
+  /* padding: 8px; */
+  height: 600px;
+  flex: 7;
   overflow-y: auto;
+}
+.table {
+  width: 100%;
+}
+.table thead {
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 2;
 }
 .table td {
   /* make a space-between td */
   /* make title under the table */
-  justify-content: space-between;
   font-size: 30px;
-
+  text-align: center;
+  vertical-align: middle:
+}
+.table input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+.image {
+  width: 120px;
+  height: 120px;
+  display: block;
+  margin: 0 auto;
 }
 .right-column-box {
   background-color: rgb(255 255 255 / 0.65);
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.order-total {
+  padding: 15px;
+}
+.order-total h2,h3 {
+  margin: 0;
+}
+.pay-button {
+  margin: 15px;
+  height: 60px;
+  font-size: 30px;
+  background: rgb(255, 182, 212); /* change the color that it'll match other butthons color */
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  transition: transform 200ms, box-shadow 200ms;
+  cursor: pointer;
+  color: #000;
+}
+.pay-button:hover {
+    transform: translateY(-3px);
+    box-shadow: -1px 0 8px bisque;
+}
 
+.pay-button:active {
+    outline: 2px solid bisque;
 }
 
