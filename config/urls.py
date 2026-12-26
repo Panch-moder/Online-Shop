@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from store.views import home, products, product_page, register, update_cart, cart, checkout, show_orders, serve_media, product_gallery
+from store.views import (
+        home, products, product_page, register, update_cart, 
+        cart, checkout, show_orders, serve_media, product_gallery,
+        cart_selection, delete_selected_from_cart,
+)
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -35,6 +39,8 @@ urlpatterns = [
     path('accounts/register', register, name='register'),
     path('cart/update/<int:product_id>', update_cart, name='update_cart'),
     path('cart/', cart, name='cart'),
+    path('cart/selection/', cart_selection, name='cart_selection'),
+    path('cart/delete_item/', delete_selected_from_cart, name='delete_selected_from_cart'),
     path('cart/checkout', checkout, name='checkout'),
     path('accounts/my-orders', show_orders, name='show_orders'),
 ]

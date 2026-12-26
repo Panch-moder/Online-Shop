@@ -121,7 +121,11 @@ def products(request):
     query_params.pop("page", None)
     query_string = query_params.urlencode()
 
-    return render(request,"store/products.html",{"query_string": query_string, "products": products})
+    return render(
+        request,
+        "store/products.html",
+        {"query_string": query_string, "products": products}
+    )
 
 def product_page(request, id):
     product = get_object_or_404(Product, id=id)
@@ -185,7 +189,11 @@ def register(request):
             return redirect("login")
     else:
         form = UserCreationForm()
-    return render(request, 'registration/registration.html', {"form": form})
+    return render(
+        request, 
+        'registration/registration.html', 
+        {"form": form}
+    )
 
 @require_POST
 def update_cart(request, product_id):
@@ -258,23 +266,33 @@ def update_cart(request, product_id):
         response["HX-Redirect"] = reverse("cart")
         return response
  
-    return render(request, 'store/partials/product_cart_control.html', {"product": product})
+    return render(
+        request, 
+        'store/partials/product_cart_control.html', 
+        {"product": product}
+    )
 
-def cart(request):
+def get_cart_items(request):
     if request.user.is_authenticated:
         cart = request.user.cart
-        cart_items = CartItem.objects.filter(cart=cart)
-    else:
-        cart = request.session.get("cart", {})
-        products = Product.objects.filter(id__in=cart.keys())
+        return CartItem.objects.filter(cart=cart)
 
-        cart_items = []
+    cart = request.session.get("cart", {})
+    products = Product.objects.filter(id__in=cart.keys())
 
-        for product in products:
-            cart_items.append(SimpleNamespace(
-                product=product, quantity=cart[str(product.id)], 
-                image=product.productimage_set.first(),
-            ))
+    cart_items = []
+
+    for product in products:
+        cart_items.append(SimpleNamespace(
+            product=product,
+            quantity=cart[str(product.id)],
+            image=product.productimage_set.first(),
+        ))
+
+    return cart_items
+
+def cart(request):
+    cart_items = get_cart_items(request)
 
     quantity_of_items = 0
     total = 0
@@ -296,7 +314,63 @@ def cart(request):
         "total": total, "discount": discount,
         "final_total": final_total,
         "guest_checkout_form": guest_checkout_form,
+        "has_selected_items": False,
+        "select_all": False,
     })
+
+def cart_selection(request):
+    is_select_all = request.headers.get("hx-trigger") == "select-all"
+    select_all = request.GET.get("select_all") == "on"
+    cart_items = get_cart_items(request)
+    
+    if is_select_all:
+        for item in cart_items:
+            item.selected = select_all
+    
+    else:
+        selected_items = request.GET.getlist("selected_items")
+        for item in cart_items:
+            item.selected = str(item.product.id) in selected_items
+
+
+    has_selected_items = any(item.selected for item in cart_items)
+    select_all = bool(cart_items) and all(item.selected for item in cart_items)
+
+    return render(
+        request, 
+        "store/partials/cart_selection.html", {
+        "cart_items": cart_items, 
+        "select_all": select_all, 
+        "has_selected_items": has_selected_items,
+        "update_delete_button": True
+        }
+    )
+
+@require_POST
+def delete_selected_from_cart(request):
+    selected_items = request.POST.getlist("selected_items")
+    
+    if request.user.is_authenticated:
+        cart = request.user.cart
+        CartItem.objects.filter(product_id__in=selected_items, cart=cart).delete()
+    
+    else:
+        cart = request.session["cart"]
+        for selected_item in selected_items:
+            cart.pop(selected_item, None)
+        request.session.modified = True
+
+    cart_items = get_cart_items(request)
+
+    return render(
+        request, 
+        "store/partials/cart_selection.html", {
+        "cart_items": cart_items, 
+        "select_all": False,
+        "has_selected_items": False,
+        "update_delete_button": True
+        }
+    )
 
 @require_POST
 def checkout(request):
@@ -375,7 +449,11 @@ def show_orders(request):
     orders = Order.objects.filter(user=user)
     for order in orders:
         total += order.get_total()
-    return render(request, "store/user_orders.html", {"orders": orders, "total": total})
+    return render(
+        request, 
+        "store/user_orders.html", 
+        {"orders": orders, "total": total}
+    )
 
 def product_gallery (request, product_id, image_id, direction):
     product = get_object_or_404(Product, id=product_id)
@@ -397,7 +475,8 @@ def product_gallery (request, product_id, image_id, direction):
     else:
         raise Http404("Invalid gallery direction")
 
-    return render(request, "store/partials/product_page_gallery.html", {
+    return render(
+        request, "store/partials/product_page_gallery.html", {
         "product": product,
         "current_image": next_image,
     })
