@@ -40,6 +40,11 @@
   height: 24px;
   cursor: pointer;
 }
+.empty-cart-title{
+  text-align: center;
+  vertical-align: middle;
+  height: 560px;
+}
 .image {
   width: 120px;
   height: 120px;
@@ -63,7 +68,7 @@
   margin: 15px;
   height: 60px;
   font-size: 30px;
-  background: rgb(255, 182, 212); /* change the color that it'll match other butthons color */
+  background: rgb(255 46 131); /* change the color that it'll match other butthons color */
   font-weight: bold;
   border: none;
   border-radius: 4px;
@@ -75,8 +80,30 @@
     transform: translateY(-3px);
     box-shadow: -1px 0 8px bisque;
 }
-
 .pay-button:active {
     outline: 2px solid bisque;
 }
+.delete-button {
+  margin: 15px;
+  height: 60px;
+  font-size: 30px;
+  color: white;
+  background: red; /* change the color that it'll match other butthons color */
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  transition: transform 200ms, box-shadow 200ms;
+  cursor: pointer;
+}
+.delete-button:hover {
+    transform: translateY(-3px);
+    box-shadow: -1px 0 8px bisque;
+}
 
+.delete-button:active {
+    outline: 2px solid bisque;
+}
+.delete-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

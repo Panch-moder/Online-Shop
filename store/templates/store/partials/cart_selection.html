@@ -1,0 +1,83 @@
+<div class="table-box" id="cart-content">
+  <form
+    id="cart_delete_form"
+    method="post"
+    hx-post="{% url 'delete_selected_from_cart' %}"
+    hx-target="#cart-content"
+    hx-swap="outerHTML"
+  >
+  {% csrf_token %}
+  <table class="table">
+    <thead>
+      <tr>
+          <th>
+            <input 
+              type="checkbox" 
+              class="cart-checkbox" 
+              name="select_all"
+              id="select-all"
+              hx-get="{% url 'cart_selection' %}"
+              hx-target="#cart-content"
+              hx-swap="outerHTML"
+              {% if select_all %}checked{% endif %}
+              hx-include="closest form"
+            >
+          </th>
+          <th>#</th>
+          <th>Picture</th>
+          <th>Name</th>
+          <th>Count</th>
+          <th>Price</th>
+      </tr>
+    </thead>
+    {% for item in cart_items %}
+      <tr>
+        <td>
+          <input 
+             type="checkbox"
+              class="cart-checkbox"
+              name="selected_items"
+              value="{{ item.product.id }}"
+              {% if item.selected %}checked{% endif %}
+              hx-get="{% url 'cart_selection' %}"
+              hx-target="#cart-content"
+              hx-swap="outerHTML"
+              hx-include="closest form"
+          >
+        </td>
+        <td>
+          {{ forloop.counter }}
+        </td>
+        <td>
+          <img class="image" src="{{ item.image.image.url }}" alt="{{ item.product.name }}">
+        </td>
+        <td>
+          {{ item.product.name }}
+        </td>
+        <td>
+          {{ item.quantity }}
+        </td>
+        <td>
+          {{ item.product.price }}
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td class="empty-cart-title" colspan=6> You have not added any items yet</td>
+      </tr>
+    {% endfor %}
+  </table>
+  </form>
+</div>
+{% if update_delete_button %}
+  <button
+    id="delete-button"
+    type="submit"
+    class="delete-button"
+    form="cart_delete_form"
+    hx-swap-oob="outerHTML"
+    {% if not has_selected_items %}disabled{% endif %}
+  >
+    DELETE ITEMS
+  </button>
+{% endif %}
