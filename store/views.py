@@ -304,6 +304,9 @@ def cart(request):
         total += item.line_total
     discount = total * Decimal("0.10")
     final_total = total - discount
+    print("PRODUCTS", isinstance(products.first(), type))
+    print("IMAGES", [item.image for item in cart_items])
+
 
     return render(request, "store/cart.html", {
         "cart_items": cart_items,
