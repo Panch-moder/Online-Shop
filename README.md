@@ -22,8 +22,10 @@ I made this site for personal use, and for business goals. I was chasing minimal
 
    ```sh
    python3 -m venv venv
+   
    source venv/bin/activate  # for Linux/macOS
-   # venv\Scripts\activate   # for Windows
+   
+   venv\Scripts\activate   # for Windows
    ```
    
 3. Install dependencies.
@@ -37,6 +39,7 @@ I made this site for personal use, and for business goals. I was chasing minimal
    ```sh
    touch .env # for Linux/ macOS
    python3 -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
+   
    type nul > file.txt # for Windows
    python -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
    ```
@@ -46,6 +49,7 @@ I made this site for personal use, and for business goals. I was chasing minimal
    ```sh
    python3 manage.py migrate # for Linux/ macOS
    python3 manage.py createsuperuser
+   
    python manage.py migrate # for Windows
    python manage.py createsuperuser
    ```
@@ -54,6 +58,7 @@ I made this site for personal use, and for business goals. I was chasing minimal
 
    ```sh
    python3 manage.py runserver # for Linux/ macOS
+   
    python manage.py runserver # for Windows
    ```
 
