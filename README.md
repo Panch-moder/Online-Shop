@@ -1,6 +1,7 @@
-# Project Title
+# Online Shop website (frontend + backend)
 
-!!!UNCOMPLETED!!!
+**Note:** Work in progress (WIP).
+
 I made this site for personal use, and for business goals. I was chasing minimal size, minimal Java Script use. And it's already deployed on Amvera hosting. 
 
 ## Requirements
@@ -14,14 +15,14 @@ I made this site for personal use, and for business goals. I was chasing minimal
 
 1. Clone the repository.
 
-   ```sh
-   git clone https://github.com
+   ```bash
+   git clone https://github.com/Panch-moder/Online-Shop.git
    cd Online-Shop
    ```
 
 2. Create and activate virtual environment.
 
-   ```sh
+   ```bash
    python3 -m venv venv
    
    source venv/bin/activate  # for Linux/macOS
@@ -31,23 +32,23 @@ I made this site for personal use, and for business goals. I was chasing minimal
    
 3. Install dependencies.
 
-   ```sh
+   ```bash
    pip install -r requirements.txt
    ```
 
 4. Adjust the virtual environment. Create .env text file near the "manage.py" file.
 
-   ```sh
+   ```bash
    touch .env # for Linux/ macOS
    python3 -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
    
-   type nul > file.txt # for Windows
+   type nul > .env # for Windows
    python -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
    ```
 
 5. Migrate and create admin.
 
-   ```sh
+   ```bash
    python3 manage.py migrate # for Linux/ macOS
    python3 manage.py createsuperuser
    
@@ -55,9 +56,9 @@ I made this site for personal use, and for business goals. I was chasing minimal
    python manage.py createsuperuser
    ```
 
-6. Migrate and create admin.
+6. Start the website.
 
-   ```sh
+   ```bash
    python3 manage.py runserver # for Linux/ macOS
    
    python manage.py runserver # for Windows
@@ -65,8 +66,8 @@ I made this site for personal use, and for business goals. I was chasing minimal
 
 ## Usage
 
+- `http://127.0.0.1:8000/` - Opens the main page of site. 
 - `http://127.0.0.1:8000/admin/` - Opens an admin page. Where you could add products, images for them. See orders, registered users.
-
 
 ## License
 
