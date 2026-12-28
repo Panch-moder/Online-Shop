@@ -1,4 +1,4 @@
-# Project Title
+# Project Title UNCOMPLETED!!!
 
 I made this site for personal use, and for business goals. I was chasing minimal size, minimal Java Script use. And it's already deployed on Amvera hosting. 
 
