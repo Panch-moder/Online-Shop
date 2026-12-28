@@ -2,7 +2,7 @@
 
 **Note:** Work in progress (WIP).
 
-I made this site for personal use, and for business goals. I was chasing minimal size, minimal Java Script use. And it's already deployed on Amvera hosting. 
+I made this site for personal use and for business goals. I was chasing minimal size, zero JavaScript use (except HTMX). And it's already deployed on Amvera hosting. 
 
 ## Requirements
 
@@ -41,7 +41,7 @@ I made this site for personal use, and for business goals. I was chasing minimal
    pip install -r requirements.txt
    ```
 
-5. Adjust the virtual environment. Create .env text file near the "manage.py" file.
+5. Configure the virtual environment. Create `.env` text file near the `manage.py` file.
 
    **Linux / macOS:**
 
@@ -56,7 +56,7 @@ I made this site for personal use, and for business goals. I was chasing minimal
    python -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
    ```
 
-4. Migrate and create admin.
+6. Migrate and create admin.
 
    **Linux / macOS:**
 
@@ -72,7 +72,7 @@ I made this site for personal use, and for business goals. I was chasing minimal
    python manage.py createsuperuser
    ```
 
-4. Start the website.
+7. Start the website.
 
    **Linux / macOS:**
 
