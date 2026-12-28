@@ -22,51 +22,75 @@ I made this site for personal use, and for business goals. I was chasing minimal
 
 2. Create and activate virtual environment.
 
+   **Linux / macOS:**
+   
    ```bash
    python3 -m venv venv
+   source venv/bin/activate
+   ```
+   **Windows:**
    
-   source venv/bin/activate  # for Linux/macOS
-   
-   venv\Scripts\activate   # for Windows
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
    ```
    
-3. Install dependencies.
+4. Install dependencies.
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Adjust the virtual environment. Create .env text file near the "manage.py" file.
+5. Adjust the virtual environment. Create .env text file near the "manage.py" file.
+
+   **Linux / macOS:**
 
    ```bash
-   touch .env # for Linux/ macOS
+   touch .env
    python3 -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
-   
-   type nul > .env # for Windows
+   ```
+   **Windows:**
+
+   ```bash
+   type nul > .env
    python -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> .env
    ```
 
-5. Migrate and create admin.
+4. Migrate and create admin.
+
+   **Linux / macOS:**
 
    ```bash
-   python3 manage.py migrate # for Linux/ macOS
+   python3 manage.py migrate
    python3 manage.py createsuperuser
-   
-   python manage.py migrate # for Windows
+   ```
+
+   **Windows:**
+
+   ```bash
+   python manage.py migrate
    python manage.py createsuperuser
    ```
 
-6. Start the website.
+4. Start the website.
 
-   ```bash
-   python3 manage.py runserver # for Linux/ macOS
+   **Linux / macOS:**
+
    
-   python manage.py runserver # for Windows
+   ```bash
+   python3 manage.py runserver
+   ```
+
+   **Windows:**
+
+   
+   ```bash
+   python manage.py runserver 
    ```
 
 ## Usage
 
-- `http://127.0.0.1:8000/` - Opens the main page of site. 
+- `http://127.0.0.1:8000/` - Opens the main page of the site. 
 - `http://127.0.0.1:8000/admin/` - Opens an admin page. Where you could add products, images for them. See orders, registered users.
 
 ## License
