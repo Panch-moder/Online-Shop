@@ -69,4 +69,4 @@ I made this site for personal use, and for business goals. I was chasing minimal
 
 ## License
 
-[MIT](LICENSE) © [Panch-moder]([https://github.com/Panch-moder]).
+[MIT](LICENSE) © [Panch-moder](https://github.com/Panch-moder).
