@@ -42,6 +42,6 @@ urlpatterns = [
     path('cart/selection/', cart_selection, name='cart_selection'),
     path('cart/delete_item/', delete_selected_from_cart, name='delete_selected_from_cart'),
     path('cart/checkout', checkout, name='checkout'),
-    path('accounts/my-orders', show_orders, name='show_orders'),
+    path('accounts/orders', show_orders, name='show_orders'),
 ]
 

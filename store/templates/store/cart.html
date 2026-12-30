@@ -7,20 +7,31 @@
 
 {% block content %}
 
- <section>
-  <br>
-  <div class="table-and-right-column-box">
-      {% include "store/partials/cart_selection.html" %}
-    <div class="right-column-box"> 
-    {% if total != None %}
-      <div class="order-total">
-        <h3>Discount:</h3>
-        <h2>Order Total: {{ total }}</h2>
-      </div>
-    {% endif %}
-    <button class="pay-button">PAY</button>
+<section>
+<br>
+<div class="table-and-right-column-box">
+    {% include "store/partials/cart_selection.html" %}
+  <div class="right-column-box"> 
+  {% if total != None %}
+    <div class="order-total">
+      <h3>Discount:</h3>
+      <h2>Order Total: {{ total }}</h2>
     </div>
+  {% endif %}
+  <form
+    method="post"
+    hx-post="{% url 'checkout' %}"
+  >
+  {% csrf_token %}
+  <button 
+    class="pay-button"
+    type="submit"
+  >
+    PAY
+  </button>
   </div>
+</div>
+</form>
 <button 
   id="delete-button"
   type="submit"
