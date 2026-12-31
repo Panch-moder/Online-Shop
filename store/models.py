@@ -62,6 +62,14 @@ class Order(models.Model):
         default="new",
         max_length=50
     )
+    payment_status = models.CharField(
+        choices=[
+        ("pending", "Pending"), ("paid", "Paid"), ("failed", "Failed"),
+        ("cancelled", "Cancelled"), ("refunded", "Refunded")
+        ],
+        default="pending",
+        max_length=50
+    )
 
     def get_total(self):
         total = 0

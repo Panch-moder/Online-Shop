@@ -4,89 +4,34 @@
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'store/cart.css' %}">
 {% endblock %}
-{% comment %}
-<!-- {% load static %} -->
-<!---->
-<!-- {% block extra_css %} -->
-<!--     <link rel="stylesheet" href="{% static 'store/cart.css' %}"> -->
-<!-- {% endblock %} -->
-<!---->
-<!-- {% block content %} -->
-<!-- Make margin-top "min" on h1--> 
-<!-- <h1> -->
-<!--     <span style="font-size: 42px;">My Cart</span> -->
-<!--     <span style="font-size: 23px; margin-left: 10px;" >items</span> -->
-<!--     <span style="font-size: 100px;">{{ quantity_of_items }}</span> -->
-<!-- </h1> -->
-<!-- Paste Cart Painting--> 
-<!-- <img srs=""> -->
-<!---->
-<!-- {% if messages %} -->
-<!--     {% for message in messages %} -->
-<!--         <p class="{{ message.tags }}">{{ message }}</p> -->
-<!--     {% endfor %} -->
-<!-- {% endif %} -->
-<!---->
-<!-- <p>Количество товаров: {{ quantity_of_items }}</p> -->
-<!-- <p>Общая стоимость: {{ total }}</p> -->
-<!---->
-<!-- <ul class="withNoPoints"> -->
-<!--     <li>Amount items: {{ quantity_of_items }}</li> -->
-<!--     <li>Total price: {{ total }}</li> -->
-<!---->
-<!-- </ul> -->
-<!---->
-<!-- <form method="post" action="{% url 'checkout' %}"> -->
-<!--     {% csrf_token %} -->
-<!---->
-<!--     {% if not user.is_authenticated %} -->
-<!--     <p>Контактные данные для заказа:</p> -->
-<!---->
-<!--     {{guest_checkout_form.as_p}} -->
-<!--     {% endif %} -->
-<!---->
-<!--     <button type="submit">Оформить заказ</button> -->
-<!-- </form> -->
-<!---->
-<!-- <hr> -->
-<!---->
-<!-- {% for item in cart_items %} -->
-<!---->
-<!--     <div> -->
-<!--         <h3>{{ item.product.name }}</h3> -->
-<!--         <p>Цена: {{ item.product.price }}</p> -->
-<!--         <p>Количество: {{ item.quantity }}</p> -->
-<!--         <p>Остаток на складе: {{ item.product.stock }}</p> -->
-<!--     </div> -->
-<!---->
-<!--     <hr> -->
-<!---->
-<!-- {% empty %} -->
-<!---->
-<!--     <p>Корзина пуста.</p> -->
-<!---->
-<!-- {% endfor %} -->
-<!---->
-<!-- {% endblock %} -->
-<!-- */ -->
-{% endcomment %}
 
 {% block content %}
 
- <section>
-  <br>
-  <div class="table-and-right-column-box">
-      {% include "store/partials/cart_selection.html" %}
-    <div class="right-column-box"> 
-    {% if total != None %}
-      <div class="order-total">
-        <h3>Discount:</h3>
-        <h2>Order Total: {{ total }}</h2>
-      </div>
-    {% endif %}
-    <button class="pay-button">PAY</button>
+<section>
+<br>
+<div class="table-and-right-column-box">
+    {% include "store/partials/cart_selection.html" %}
+  <div class="right-column-box"> 
+  {% if total != None %}
+    <div class="order-total">
+      <h3>Discount:</h3>
+      <h2>Order Total: {{ total }}</h2>
     </div>
+  {% endif %}
+  <form
+    method="post"
+    hx-post="{% url 'checkout' %}"
+  >
+  {% csrf_token %}
+  <button 
+    class="pay-button"
+    type="submit"
+  >
+    PAY
+  </button>
   </div>
+</div>
+</form>
 <button 
   id="delete-button"
   type="submit"

@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'store/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<br>
+<img class="image" src="../../../media/Carrier.png" alt="Protos's Carrier" />
+<div class="text-box">
+  <h1 class="page-title">About Us</h1>
+  <h4>Some text about our store...</h4>
+</div>
+{% endblock %}

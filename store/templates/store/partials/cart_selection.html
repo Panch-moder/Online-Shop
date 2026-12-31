@@ -34,22 +34,26 @@
       <tr>
         <td>
           <input 
-             type="checkbox"
-              class="cart-checkbox"
-              name="selected_items"
-              value="{{ item.product.id }}"
-              {% if item.selected %}checked{% endif %}
-              hx-get="{% url 'cart_selection' %}"
-              hx-target="#cart-content"
-              hx-swap="outerHTML"
-              hx-include="closest form"
+            type="checkbox"
+            class="cart-checkbox"
+            name="selected_items"
+            value="{{ item.product.id }}"
+            {% if item.selected %}checked{% endif %}
+            hx-get="{% url 'cart_selection' %}"
+            hx-target="#cart-content"
+            hx-swap="outerHTML"
+            hx-include="closest form"
           >
         </td>
         <td>
           {{ forloop.counter }}
         </td>
         <td>
-          <img class="image" src="{{ item.image.image.url }}" alt="{{ item.product.name }}">
+          <img 
+            class="image" 
+            src="{% if user.is_authenticated %}{{ item.product.productimage_set.first.image.url }}{% else %}{{ item.image.image.url }}{% endif %}" 
+            alt="{{ item.product.name }}"
+          >
         </td>
         <td>
           {{ item.product.name }}

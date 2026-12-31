@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from store.views import (
-        home, products, product_page, register, update_cart, 
+        about, products, product_page, register, update_cart, 
         cart, checkout, show_orders, serve_media, product_gallery,
         cart_selection, delete_selected_from_cart,
 )
@@ -28,8 +28,8 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('media/<path:file_path>', serve_media, name='serve_media'),
-    path('', home, name='home'),
-    path('products/', products, name='products'),
+    path('about/', about, name='about'),
+    path('', products, name='products'),
     path('products/<int:id>', product_page, name='product_page'),
     path('products/<int:product_id>/gallery/<int:image_id>/<str:direction>',
         product_gallery,
@@ -42,6 +42,6 @@ urlpatterns = [
     path('cart/selection/', cart_selection, name='cart_selection'),
     path('cart/delete_item/', delete_selected_from_cart, name='delete_selected_from_cart'),
     path('cart/checkout', checkout, name='checkout'),
-    path('accounts/my-orders', show_orders, name='show_orders'),
+    path('accounts/orders', show_orders, name='show_orders'),
 ]
 

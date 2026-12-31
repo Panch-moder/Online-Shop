@@ -54,8 +54,8 @@ def serve_media(request, file_path):
     return response
 
 
-def home(request):
-    return render(request, 'store/home.html', {"products": [
+def about(request):
+    return render(request, 'store/about.html', {"products": [
         {"name": "Phone", "price": "15550 ₽", "desc": "The best phone ever!", "stock": 1},
         {"name": "Tablet", "price": "25550 ₽", "desc": "The best tablet ever!", "stock": 0},
         {"name": "PC", "price": "55550 ₽", "desc": "The best PC ever! Check it out! Low price!", "stock": 0},
@@ -273,6 +273,7 @@ def update_cart(request, product_id):
     )
 
 def get_cart_items(request):
+    print("Пользователь:", request.user, "| Авторизован:", request.user.is_authenticated)
     if request.user.is_authenticated:
         cart = request.user.cart
         return CartItem.objects.filter(cart=cart)
@@ -304,9 +305,6 @@ def cart(request):
         total += item.line_total
     discount = total * Decimal("0.10")
     final_total = total - discount
-    print("PRODUCTS", isinstance(products.first(), type))
-    print("IMAGES", [item.image for item in cart_items])
-
 
     return render(request, "store/cart.html", {
         "cart_items": cart_items,
@@ -449,6 +447,7 @@ def show_orders(request):
     orders = Order.objects.filter(user=user)
     for order in orders:
         total += order.get_total()
+ 
     return render(
         request, 
         "store/user_orders.html", 
