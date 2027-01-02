@@ -1,0 +1,14 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'store/user.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ username }}</h1>
+
+{% include "store/partials/order_table.html" %}
+
+{% endblock %}
