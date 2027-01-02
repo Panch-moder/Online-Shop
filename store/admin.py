@@ -35,7 +35,7 @@ class OrderItemInline(admin.TabularInline):
 
 class OrderAdmin(admin.ModelAdmin):
     inlines = [OrderItemInline]
-    list_display = ('id', 'user', 'customer_name', 'customer_email', 'customer_phone', 'time_created', 'status', 'open_order')
+    list_display = ('id', 'user', 'time_created', 'status', 'payment_status', 'open_order') #'customer_name', 'customer_email', 'customer_phone', 
     list_filter = ('time_created', 'status')
 
     def open_order(self, obj):

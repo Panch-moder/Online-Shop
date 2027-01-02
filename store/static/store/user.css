@@ -1,0 +1,71 @@
+/* ================================
+           USER PAGE
+================================ */
+
+.table-and-right-column-box {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+.table-box {
+  background-color: rgb(255 255 255 / 0.65);
+  box-sizing: border-box;
+  /* border: 2px double rgb(255 46 131); */
+  /* padding: 8px; */
+  height: 600px;
+  flex: 7;
+  overflow-y: auto;
+}
+.table {
+  width: 100%;
+}
+.table thead {
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 2;
+}
+.table td {
+  font-size: 30px;
+  text-align: center;
+  vertical-align: middle:
+}
+.table input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+.empty-cart-title{
+  text-align: center;
+  vertical-align: middle;
+  height: 560px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+/* 1. Make the table row the anchor */
+tr {
+  position: relative;
+}
+
+/* 2. Stretch the expanded box across the full width at the bottom of the row */
+.products-product-description {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 10;
+
+  /* Optional: line items up horizontally instead of stacking vertically */
+  display: flex;
+  justify-content: space-around;
+  background: #e5b7c7; /* Matches your table's pink tint */
+  padding: 10px;
+}
+

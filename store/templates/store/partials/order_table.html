@@ -1,0 +1,80 @@
+<div class="table-box" id="cart-content">
+  <form
+    id="cart_delete_form"
+    method="post"
+    hx-post="{% url 'delete_selected_from_cart' %}"
+    hx-target="#cart-content"
+    hx-swap="outerHTML"
+  >
+  {% csrf_token %}
+  <table class="table">
+    <thead>
+      <tr>
+          <th>
+            <input 
+              type="checkbox" 
+              class="cart-checkbox" 
+              name="select_all"
+              id="select-all"
+              hx-get=""
+              hx-target="#cart-content"
+              hx-swap="outerHTML"
+              {% if select_all %}checked{% endif %}
+              hx-include="closest form"
+            >
+          </th>
+          <th>#</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Open Order</th>
+      </tr>
+    </thead>
+    {% for order in orders %}
+      <tr>
+        <td>
+          <input 
+            type="checkbox"
+            class="cart-checkbox"
+            name="selected_items"
+            value="{{ order.id }}"
+            {% if item.selected %}checked{% endif %}
+            hx-get="{% url 'cart_selection' %}"
+            hx-target="#cart-content"
+            hx-swap="outerHTML"
+            hx-include="closest form"
+          >
+        </td>
+        <td>
+          {{ order }}
+        </td>
+        <td>
+          {{ order.status }}
+        </td>
+        <td>
+          {{ order.time_created|date:"M d Y" }}
+        </td>
+        <td>
+          {{ order.get_total }}
+        </td>
+        <td>
+          <details class="products-description">
+            <summary>{{ order.orderitem_set.count }} items</summary>
+            
+            <div class="products-product-description">
+              {% for order_item in order.orderitem_set.all %}
+                <p>{{order_item}}</p>
+                <p>Price: {{order_item.price}}</p>
+              {% endfor %}
+            </div>
+        </details>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td class="empty-cart-title" colspan=6> You have not made any orders yet</td>
+      </tr>
+    {% endfor %}
+  </table>
+  </form>
+</div>

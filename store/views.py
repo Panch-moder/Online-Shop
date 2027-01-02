@@ -440,20 +440,6 @@ def checkout(request):
         messages.success(request, message=f"Order {order.id} has been placed successfully!")
     return redirect("cart")
 
-@login_required
-def show_orders(request):
-    user = request.user
-    total = 0
-    orders = Order.objects.filter(user=user)
-    for order in orders:
-        total += order.get_total()
- 
-    return render(
-        request, 
-        "store/user_orders.html", 
-        {"orders": orders, "total": total}
-    )
-
 def product_gallery (request, product_id, image_id, direction):
     product = get_object_or_404(Product, id=product_id)
     images = product.productimage_set.order_by("id")
@@ -479,3 +465,15 @@ def product_gallery (request, product_id, image_id, direction):
         "product": product,
         "current_image": next_image,
     })
+
+def user(request):
+    if request.user.is_authenticated:
+        user = request.user
+        total = 0
+        orders = Order.objects.filter(user=user)
+        username = request.user.get_username()
+        return render(request, "store/user.html", {"username": username, "orders": orders})
+    else:
+        #show register page
+        return redirect("register")
+
